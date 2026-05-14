@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#f5f1e8" />
+<title>Orbit Clash - スマホ3Dアリーナバトル</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="src/css/style.css" />
+</head>
+<body>
+  <!-- メインメニュー -->
+  <div id="menu" class="screen visible">
+    <div class="menu-inner">
+      <div class="logo">
+        <span class="logo-main">ORBIT</span>
+        <span class="logo-sub">CLASH</span>
+      </div>
+      <p class="tagline">タップ・ドラッグ・スワイプで戦う3Dアリーナ</p>
+
+      <div class="mode-selector">
+        <div class="mode-label">モード選択</div>
+        <div class="mode-grid">
+          <button class="mode-btn selected" data-mode="1v1">
+            <span class="m-name">1 vs 1</span>
+            <span class="m-desc">タイマン</span>
+          </button>
+          <button class="mode-btn" data-mode="ffa6">
+            <span class="m-name">6人バトロワ</span>
+            <span class="m-desc">個人戦</span>
+          </button>
+          <button class="mode-btn" data-mode="3v3">
+            <span class="m-name">3 vs 3</span>
+            <span class="m-desc">チーム戦</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="name-input">
+        <label for="playerName">プレイヤー名</label>
+        <input id="playerName" type="text" maxlength="10" placeholder="あなたの名前" />
+      </div>
+
+      <button id="startBtn" class="big-btn">START</button>
+
+      <div class="how-to">
+        <div class="how-title">あそびかた</div>
+        <ul>
+          <li><b>ドラッグ</b>でキャラ移動</li>
+          <li><b>タップ</b>で通常ショット</li>
+          <li><b>長押し→離す</b>でチャージ砲</li>
+          <li><b>スワイプ</b>でダッシュ回避</li>
+        </ul>
+        <p class="goal">敵を撃ち落とすかアリーナから突き落とせ！2分で最多撃破が勝利</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ゲーム画面 -->
+  <div id="game" class="screen">
+    <canvas id="canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="top-bar">
+        <div class="timer-wrap">
+          <div id="timer">2:00</div>
+        </div>
+        <div class="score-board" id="scoreBoard"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="hp-wrap">
+          <div class="hp-label">HP</div>
+          <div class="hp-bar"><div id="hpFill"></div></div>
+        </div>
+        <div class="charge-wrap">
+          <div class="ch-label">CHARGE</div>
+          <div class="ch-bar"><div id="chFill"></div></div>
+        </div>
+      </div>
+
+      <!-- 操作ヒント -->
+      <div id="hint" class="hint">ドラッグで移動 / タップで攻撃</div>
+
+      <!-- ダッシュインジケータ -->
+      <div id="dashCD" class="dash-cd">DASH READY</div>
+
+      <!-- キルフィード -->
+      <div id="killFeed" class="kill-feed"></div>
+
+      <!-- ヒットマーカー(自分の弾が当たった時) -->
+      <div id="hitMarker" class="hit-marker">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <path d="M8 8 L16 16 M32 8 L24 16 M8 32 L16 24 M32 32 L24 24" stroke="#e8704a" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- サウンドトグル -->
+      <button id="soundToggle" class="sound-toggle" aria-label="サウンド切替">
+        <span id="soundOn">♪</span>
+      </button>
+
+      <!-- 一時停止 -->
+      <button id="pauseBtn" class="pause-btn" aria-label="一時停止">II</button>
+    </div>
+
+    <!-- 結果 -->
+    <div id="result" class="overlay">
+      <div class="result-inner">
+        <div id="resultTitle" class="result-title">VICTORY</div>
+        <div id="resultScores" class="result-scores"></div>
+        <button id="rematchBtn" class="big-btn">もう一回</button>
+        <button id="menuBtn" class="sub-btn">メニューへ</button>
+      </div>
+    </div>
+
+    <!-- カウントダウン -->
+    <div id="countdown" class="overlay hidden">
+      <div id="cdNum" class="cd-num">3</div>
+    </div>
+
+    <!-- ポーズ画面 -->
+    <div id="pause" class="overlay">
+      <div class="pause-inner">
+        <h2>PAUSED</h2>
+        <button id="resumeBtn" class="big-btn">続ける</button>
+        <button id="quitBtn" class="sub-btn">メニューへ戻る</button>
+      </div>
+    </div>
+  </div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="src/js/main.js"></script>
+</body>
+</html>

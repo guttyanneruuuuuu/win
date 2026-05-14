@@ -1,0 +1,485 @@
+/* ===== Orbit Clash — モバイル最適化スタイル =====
+   デザイン: ウォーム・パステル + ペーパー風 / ネオン不使用 */
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
+  background: #f5f1e8;
+  color: #2d2a26;
+  user-select: none; -webkit-user-select: none;
+  touch-action: none;
+}
+
+:root {
+  --bg: #f5f1e8;
+  --bg2: #efe8d8;
+  --paper: #fffdf6;
+  --ink: #2d2a26;
+  --ink-soft: #6b655a;
+  --accent: #e8704a;     /* warm orange */
+  --accent2: #4a8fb8;    /* dusty blue */
+  --accent3: #6fae6a;    /* sage green */
+  --accent4: #d4a843;    /* mustard */
+  --accent5: #b75e8e;    /* rose */
+  --danger: #c8503a;
+  --shadow: 0 4px 0 rgba(0,0,0,0.12), 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* ===== 画面切替 ===== */
+.screen {
+  position: fixed; inset: 0;
+  display: none;
+}
+.screen.visible { display: block; }
+
+/* ===== メニュー ===== */
+#menu {
+  background:
+    radial-gradient(1200px 600px at 20% -10%, #ffe4cc 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, #cfe0ec 0%, transparent 60%),
+    var(--bg);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.menu-inner {
+  min-height: 100%;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center;
+  gap: 18px;
+  max-width: 520px; margin: 0 auto;
+}
+.logo {
+  margin-top: 18px;
+  text-align: center; line-height: 0.9;
+}
+.logo-main {
+  display: block;
+  font-size: clamp(48px, 14vw, 72px);
+  font-weight: 900; letter-spacing: 2px;
+  color: var(--ink);
+  text-shadow: 4px 4px 0 var(--accent);
+}
+.logo-sub {
+  display: block;
+  font-size: clamp(28px, 8vw, 44px);
+  font-weight: 800; letter-spacing: 8px;
+  color: var(--accent2);
+  margin-top: 4px;
+}
+.tagline {
+  font-size: 13px; color: var(--ink-soft);
+  text-align: center; margin-bottom: 8px;
+}
+
+.mode-selector {
+  width: 100%;
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.mode-label {
+  font-size: 12px; font-weight: 700; color: var(--ink-soft);
+  letter-spacing: 2px; margin-bottom: 10px;
+}
+.mode-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+}
+.mode-btn {
+  background: var(--bg2);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 12px 6px;
+  display: flex; flex-direction: column; gap: 4px; align-items: center;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  font-family: inherit;
+}
+.mode-btn:active { transform: scale(0.96); }
+.mode-btn.selected {
+  background: #ffe9dd;
+  border-color: var(--accent);
+}
+.m-name { font-size: 14px; font-weight: 800; color: var(--ink); }
+.m-desc { font-size: 10px; color: var(--ink-soft); }
+
+.name-input {
+  width: 100%;
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.name-input label {
+  display: block; font-size: 11px; color: var(--ink-soft);
+  letter-spacing: 1px; margin-bottom: 6px; font-weight: 700;
+}
+.name-input input {
+  width: 100%; background: transparent; border: none;
+  border-bottom: 2px solid var(--bg2);
+  font-size: 18px; padding: 6px 0; font-family: inherit; color: var(--ink);
+  outline: none;
+}
+.name-input input:focus { border-bottom-color: var(--accent); }
+
+.big-btn {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 18px;
+  padding: 18px;
+  font-size: 22px; font-weight: 900; letter-spacing: 4px;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #b85636, 0 10px 20px rgba(0,0,0,0.15);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.big-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #b85636, 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.sub-btn {
+  width: 100%;
+  background: transparent;
+  color: var(--ink-soft);
+  border: 2px solid var(--bg2);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 14px; font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.sub-btn:active { background: var(--bg2); }
+
+.how-to {
+  width: 100%;
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+  margin-top: 4px;
+}
+.how-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 2px;
+  color: var(--ink-soft); margin-bottom: 8px;
+}
+.how-to ul {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.how-to li {
+  font-size: 13px; color: var(--ink);
+  padding-left: 18px; position: relative;
+}
+.how-to li::before {
+  content: "▸"; position: absolute; left: 0; color: var(--accent);
+}
+.how-to .goal {
+  margin-top: 10px;
+  font-size: 12px; color: var(--ink-soft);
+  background: var(--bg2);
+  padding: 8px 12px; border-radius: 10px;
+}
+
+/* ===== ゲーム画面 ===== */
+#game {
+  background: var(--bg);
+}
+#canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* HUD */
+#hud {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.top-bar {
+  position: absolute; top: 0; left: 0; right: 0;
+  padding: max(12px, env(safe-area-inset-top)) 14px 0;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 10px;
+}
+.timer-wrap {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 8px 16px;
+  box-shadow: var(--shadow);
+}
+#timer {
+  font-size: 22px; font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.score-board {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 8px 12px;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 4px;
+  max-width: 60%;
+  font-size: 12px;
+}
+.score-row {
+  display: flex; justify-content: space-between; gap: 10px;
+  align-items: center;
+}
+.score-row .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  display: inline-block; margin-right: 6px;
+}
+.score-row .nm { font-weight: 700; color: var(--ink); }
+.score-row .sc { font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+.score-row.team {
+  font-size: 13px; font-weight: 900;
+}
+
+.bottom-bar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 0 14px max(14px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 6px;
+}
+.hp-wrap, .charge-wrap {
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 6px 12px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--shadow);
+}
+.hp-label, .ch-label {
+  font-size: 10px; font-weight: 800; letter-spacing: 2px;
+  color: var(--ink-soft);
+  width: 56px;
+}
+.hp-bar, .ch-bar {
+  flex: 1; height: 10px;
+  background: var(--bg2);
+  border-radius: 6px; overflow: hidden;
+}
+#hpFill {
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, var(--accent3), #94c98e);
+  transition: width 0.2s;
+}
+#chFill {
+  width: 0%; height: 100%;
+  background: linear-gradient(90deg, var(--accent4), #f0c969);
+  transition: width 0.08s linear;
+}
+
+.hint {
+  position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%);
+  background: rgba(45, 42, 38, 0.78);
+  color: white;
+  font-size: 12px; font-weight: 600;
+  padding: 8px 14px; border-radius: 100px;
+  opacity: 0; transition: opacity 0.4s;
+}
+.hint.visible { opacity: 1; }
+
+.dash-cd {
+  position: absolute; right: 14px; bottom: 110px;
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 10px; font-weight: 900; letter-spacing: 1.5px;
+  color: var(--accent3);
+  box-shadow: var(--shadow);
+  transition: opacity 0.2s;
+}
+.dash-cd.cooldown { color: var(--ink-soft); opacity: 0.5; }
+
+/* キルフィード */
+.kill-feed {
+  position: absolute;
+  top: 70px;
+  right: 14px;
+  display: flex; flex-direction: column; gap: 4px;
+  align-items: flex-end;
+  pointer-events: none;
+  max-width: 70%;
+}
+.kf-row {
+  background: rgba(45, 42, 38, 0.85);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s;
+}
+.kf-row.kf-mine {
+  background: var(--accent);
+  color: white;
+}
+.kf-row.kf-me {
+  background: var(--accent2);
+  color: white;
+}
+
+/* スコアボード強調 */
+.score-row.mine {
+  font-weight: 900;
+}
+.score-row.mine .nm::after {
+  content: " ●";
+  color: var(--accent);
+  font-size: 10px;
+}
+.score-row.team.mine {
+  background: rgba(232, 112, 74, 0.12);
+  padding: 2px 4px;
+  border-radius: 6px;
+  margin: -2px -4px;
+}
+
+/* ヒットマーカー */
+.hit-marker {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  pointer-events: none;
+  opacity: 0;
+}
+.hit-marker.show {
+  animation: hitMark 0.32s ease-out;
+}
+@keyframes hitMark {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+
+/* サウンド/ポーズボタン */
+.sound-toggle, .pause-btn {
+  position: absolute;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: none;
+  font-size: 16px; font-weight: 900;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: auto;
+  font-family: inherit;
+}
+.sound-toggle {
+  left: 14px;
+  bottom: 110px;
+}
+.sound-toggle.muted { color: var(--ink-soft); }
+.sound-toggle.muted::after {
+  content: ""; position: absolute;
+  width: 28px; height: 2px; background: var(--danger);
+  transform: rotate(-30deg);
+}
+.pause-btn {
+  left: 14px;
+  bottom: 160px;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+/* ポーズオーバーレイ */
+#pause { display: none; }
+#pause.visible { display: flex; }
+.pause-inner {
+  background: var(--paper);
+  border-radius: 24px;
+  padding: 28px 24px;
+  width: 100%; max-width: 320px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.pause-inner h2 {
+  font-size: 28px; letter-spacing: 4px; color: var(--ink);
+  margin-bottom: 18px;
+}
+
+/* オーバーレイ */
+.overlay {
+  position: absolute; inset: 0;
+  background: rgba(45, 42, 38, 0.5);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: auto;
+  z-index: 100;
+  padding: 24px;
+}
+.overlay.hidden { display: none; }
+
+#result { display: none; }
+#result.visible { display: flex; }
+
+.result-inner {
+  background: var(--paper);
+  border-radius: 24px;
+  padding: 32px 24px;
+  width: 100%; max-width: 360px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.result-title {
+  font-size: 42px; font-weight: 900; letter-spacing: 4px;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+.result-title.lose { color: var(--accent2); }
+.result-title.draw { color: var(--ink-soft); }
+.result-scores {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--bg2);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 18px 0 20px;
+  text-align: left;
+}
+.result-scores .score-row {
+  font-size: 14px;
+}
+
+.cd-num {
+  font-size: 140px; font-weight: 900;
+  color: var(--paper);
+  text-shadow: 8px 8px 0 var(--accent);
+  animation: cdPulse 1s ease-out;
+}
+@keyframes cdPulse {
+  0% { transform: scale(0.3); opacity: 0; }
+  30% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 着弾ダメージ用フラッシュ */
+.dmg-flash {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle, transparent 40%, rgba(200,80,58,0.4) 100%);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 50;
+}
+.dmg-flash.show { animation: dmgFlash 0.4s ease-out; }
+@keyframes dmgFlash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 画面が小さい時 */
+@media (max-height: 640px) {
+  .logo-main { font-size: 44px; }
+  .logo-sub { font-size: 26px; }
+  .menu-inner { gap: 12px; }
+  .how-to { display: none; }
+}
